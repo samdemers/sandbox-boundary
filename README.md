@@ -42,7 +42,7 @@ HTTPS `CONNECT` is allowlisted by host and port and then tunneled. Secret inject
 
 ## Requirements
 
-- Node.js 20 or newer. Node.js 22+ uses built-in `node:sqlite`. Node.js 20 uses the `better-sqlite3` dependency.
+- Node.js 20 or newer. Node.js 22+ uses built-in `node:sqlite`. Node.js 20 uses the `better-sqlite3` dependency, which must be installed for the same Node.js major version that will run the process.
 - No Docker, no root, and no network access are required to build or test.
 
 ## Quickstart
