@@ -1,0 +1,53 @@
+{
+  "name": "sandbox-boundary",
+  "version": "0.1.0",
+  "description": "Standalone hard-boundary network egress allowlist, secret-injection proxy, and auditable sandbox process runner.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "sandbox-boundary": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "deploy",
+    "examples"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist dist-test",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test --test-reporter spec dist-test/test/*.test.js",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "sandbox",
+    "egress",
+    "allowlist",
+    "proxy",
+    "secrets",
+    "ssrf",
+    "audit"
+  ],
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

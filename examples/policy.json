@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "name": "example-default-deny",
+  "defaultWorkload": "default",
+  "ssrf": {
+    "allowPrivateNetworks": false,
+    "allowLoopback": false,
+    "allowLinkLocal": false,
+    "allowMetadata": false
+  },
+  "limits": {
+    "maxRequestBytes": 1048576,
+    "maxResponseBytes": 10485760,
+    "connectTimeoutMs": 10000,
+    "idleTimeoutMs": 30000
+  },
+  "workloads": {
+    "default": {
+      "budgets": {
+        "requestsPerMinute": 120,
+        "bytesPerMinute": 10485760
+      },
+      "egress": [
+        {
+          "id": "example-api",
+          "hosts": ["api.example.com", "*.example.com"],
+          "ports": [443],
+          "methods": ["GET", "POST"],
+          "pathPrefixes": ["/v1"],
+          "protocols": ["https"]
+        }
+      ]
+    }
+  },
+  "gateways": [
+    {
+      "id": "example-api",
+      "listenHost": "127.0.0.1",
+      "listenPort": 8081,
+      "upstreamHost": "api.example.com",
+      "upstreamPort": 443,
+      "tls": true,
+      "workloadId": "default"
+    }
+  ]
+}

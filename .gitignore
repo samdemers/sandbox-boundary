@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-test/
+*.sqlite
+*.sqlite-journal
+*.sbx
+.DS_Store
+coverage/
+tmp/
+.sandbox-boundary/
