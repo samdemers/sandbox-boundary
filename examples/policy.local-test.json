@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "local-loopback-testing",
+  "ssrf": {
+    "allowLoopback": true,
+    "allowPrivateNetworks": true
+  },
+  "workloads": {
+    "default": {
+      "egress": [
+        {
+          "id": "local-mock",
+          "hosts": ["127.0.0.1", "localhost"],
+          "ports": [3000, 8080],
+          "methods": ["GET", "POST"],
+          "pathPrefixes": ["/"],
+          "protocols": ["http"]
+        }
+      ]
+    }
+  }
+}

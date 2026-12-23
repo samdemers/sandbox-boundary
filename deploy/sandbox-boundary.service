@@ -1,0 +1,30 @@
+[Unit]
+Description=sandbox-boundary egress allowlist and secret-injection proxy
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=sandbox-boundary
+Group=sandbox-boundary
+WorkingDirectory=/opt/sandbox-boundary
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/sandbox-boundary/proxy.env
+ExecStart=/usr/bin/node /opt/sandbox-boundary/dist/cli/index.js proxy --policy /etc/sandbox-boundary/policy.json --listen 127.0.0.1:8080 --secrets /var/lib/sandbox-boundary/secrets.sbx --passphrase-env SBX_STORE_PASSPHRASE --audit /var/lib/sandbox-boundary/audit.sqlite
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sandbox-boundary
+ReadOnlyPaths=/etc/sandbox-boundary /opt/sandbox-boundary
+LockPersonality=true
+RestrictSUIDSGID=true
+
+# /etc/sandbox-boundary/proxy.env should contain:
+#   SBX_STORE_PASSPHRASE=...
+# Keep that file mode 0600.
+
+[Install]
+WantedBy=multi-user.target
